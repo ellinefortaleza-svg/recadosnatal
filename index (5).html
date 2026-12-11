@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f3d2c">
+<title>Recados de Natal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f3d2c;--paper:#fffaf0;--ink:#1d2a23;--soft:#5d6b63;--on:#f6f2e4;--red:#d42a3c;--gold:#f2c14e;--line:#e6dfcc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--on);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button,select,input,textarea{font:inherit;font-size:16px}
+.btn{min-height:52px;padding:10px 20px;border-radius:14px;border:0;font-weight:800;cursor:pointer;background:var(--red);color:#fff}
+.btn.alt{background:transparent;color:inherit;border:2px solid currentColor}
+.btn.gold{background:var(--gold);color:#3a2a00}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,16px) 64px}
+.hide{display:none!important}
+header{padding:28px 0 8px;display:flex;align-items:center;gap:14px}
+header h1{font-size:clamp(32px,7vw,46px)}
+header p{margin:2px 0 0;color:#b9d3c3;font-size:15px}
+.tabs{display:flex;gap:6px;margin:16px 0 20px;background:rgba(0,0,0,.2);padding:5px;border-radius:16px}
+.tab{flex:1;min-height:48px;border:0;border-radius:12px;background:transparent;color:#cfe3d6;font-weight:800;cursor:pointer}
+.tab[aria-selected=true]{background:var(--paper);color:var(--ink)}
+.note{background:rgba(242,193,78,.15);border:1px solid rgba(242,193,78,.5);color:#ffe9b0;padding:10px 14px;border-radius:12px;font-size:14px;margin-bottom:16px}
+.card{background:var(--paper);color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.25);margin-bottom:16px}
+.card h2{font-size:26px;margin-bottom:6px}
+.muted{color:var(--soft);font-size:15px}
+label.f{display:block;font-weight:800;margin:12px 0 6px}
+select,textarea{width:100%;min-height:52px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.row .btn{flex:1 1 160px}
+.tag{position:relative;margin:18px auto 8px;max-width:440px;background:var(--gold);color:#3a2a00;padding:34px 24px 26px;text-align:center;clip-path:polygon(14% 0,100% 0,100% 100%,14% 100%,0 50%)}
+.tag::before{content:"";position:absolute;left:7%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--paper)}
+.tag .lbl{font-weight:800;font-size:14px;opacity:.75}
+.tag .nm{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(36px,10vw,56px);line-height:1.05;word-break:break-word}
+.ribbon{height:10px;background:var(--red);border-radius:6px;max-width:440px;margin:0 auto}
+.prompt{margin-top:16px;padding:14px 16px;border-left:5px solid var(--red);background:#fbeff0;border-radius:10px}
+.prompt b{display:block;font-size:13px;color:var(--soft)}
+.prompt p{margin:2px 0 0;font-size:19px;font-weight:700}
+.link{background:none;border:0;color:var(--red);font-weight:800;cursor:pointer;padding:8px 0;min-height:44px}
+audio{width:100%;margin-top:12px}
+.ok{color:#1f8a4c;font-weight:800}.bad{color:var(--red);font-weight:800}
+.recbox{text-align:center;margin-top:18px}
+.mic{width:120px;height:120px;border-radius:50%;border:0;background:var(--red);color:#fff;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 0 0 0 rgba(212,42,60,.5)}
+.mic.on{animation:pulse 1.4s infinite;background:#a3121f}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(212,42,60,.55)}70%{box-shadow:0 0 0 22px rgba(212,42,60,0)}100%{box-shadow:0 0 0 0 rgba(212,42,60,0)}}
+.clock{font-family:"Baloo 2",sans-serif;font-size:44px;font-weight:800;margin-top:10px}
+.prog{height:10px;border-radius:6px;background:var(--line);overflow:hidden;max-width:360px;margin:8px auto 0;position:relative}
+.prog i{position:absolute;inset:0 auto 0 0;width:0;background:var(--red)}
+.prog b{position:absolute;top:0;bottom:0;left:66.6%;width:2px;background:#1f8a4c}
+.lock{text-align:center;padding:34px 22px}
+.lock .big{font-family:"Baloo 2",sans-serif;font-size:56px;font-weight:800;color:var(--red);line-height:1}
+.pp{border-top:1px solid var(--line);padding:14px 0}
+.pp summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;min-height:44px}
+.pp summary::-webkit-details-marker{display:none}
+.pp summary h3{font-size:22px;flex:1}
+.cnt{background:var(--red);color:#fff;border-radius:999px;padding:2px 10px;font-weight:800;font-size:14px;white-space:nowrap}
+.rc{margin:10px 0 0;padding:12px;border-radius:14px;background:#f4efe1}
+.rc .by{font-weight:800}.rc .meta{font-size:13px;color:var(--soft)}
+.rc .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.rc .btn{min-height:44px;padding:8px 16px}
+.del{background:none;border:0;color:var(--soft);cursor:pointer;min-height:44px;font-weight:700}
+.ppl{list-style:none;padding:0;margin:14px 0 0}
+.ppl li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.ppl li span.n{flex:1;font-weight:700}
+.chip{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.chip.d{background:#fde7c2;color:#7a5200}.chip.g{background:#d6f0df;color:#17663a}
+.x{border:0;background:none;color:var(--soft);font-size:22px;width:44px;height:44px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 4 46 40H10z" fill="#2f8a5b"/><path d="M28 14 42 44H14z" fill="#3aa36c"/><rect x="24" y="44" width="8" height="8" rx="2" fill="#8a5a2b"/><circle cx="28" cy="5" r="4" fill="#f2c14e"/><circle cx="22" cy="30" r="2.5" fill="#d42a3c"/><circle cx="34" cy="36" r="2.5" fill="#f2c14e"/><circle cx="31" cy="24" r="2" fill="#fff"/></svg>
+  <div><h1>Recados de Natal</h1><p>Aqui o presente é a mensagem.</p></div>
+</header>
+<div id="warn" class="note hide"></div>
+<nav class="tabs" role="tablist">
+  <button class="tab" role="tab" data-v="sortear" aria-selected="true">Sortear</button>
+  <button class="tab" role="tab" data-v="ouvir" aria-selected="false">Ouvir</button>
+  <button class="tab" role="tab" data-v="familia" aria-selected="false">Família</button>
+</nav>
+
+<section id="v-sortear">
+  <div class="card" id="s1">
+    <h2>Quem vai gravar agora?</h2>
+    <p class="muted">Escolha seu nome. O sorteio nunca tira você mesmo.</p>
+    <label class="f" for="who">Meu nome</label>
+    <select id="who"><option value="">Selecione…</option></select>
+    <div class="row"><button class="btn" id="doDraw" disabled>Sortear um nome</button></div>
+    <p class="muted" id="left"></p>
+  </div>
+
+  <div class="card hide" id="s2">
+    <h2 id="s2t">Você tirou…</h2>
+    <div class="tag"><div class="lbl">Sua mensagem é para</div><div class="nm" id="tagName">…</div></div>
+    <div class="ribbon"></div>
+    <div class="prompt"><b>Ideia para começar (se quiser)</b><p id="promptTxt"></p></div>
+    <button class="link" id="newPrompt">Outra ideia</button>
+    <div class="recbox" id="recbox">
+      <button class="mic" id="mic">Gravar</button>
+      <div class="clock" id="clock">0:00</div>
+      <div class="prog"><i id="progI"></i><b></b></div>
+      <p class="muted" id="recHint">Toque para começar. Fale de 2 a 3 minutos — para sozinho em 3:00.</p>
+    </div>
+    <div id="prev" class="hide">
+      <audio id="pv" controls></audio>
+      <p id="pvInfo" class="muted"></p>
+      <div class="row"><button class="btn gold" id="save">Guardar mensagem</button><button class="btn alt" id="redo">Gravar de novo</button></div>
+    </div>
+    <button class="link" id="cancel">Cancelar</button>
+  </div>
+
+  <div class="card hide" id="s3">
+    <h2>Mensagem guardada! ✨</h2>
+    <p class="muted">Quer deixar uma mensagem para mais alguém, escolhido por você?</p>
+    <label class="f" for="extra">Falar também sobre</label>
+    <select id="extra"><option value="">Selecione…</option></select>
+    <div class="row"><button class="btn" id="doExtra" disabled>Gravar para essa pessoa</button><button class="btn alt" id="finish">Terminei, próximo!</button></div>
+  </div>
+</section>
+
+<section id="v-ouvir" class="hide">
+  <div class="card lock" id="locked">
+    <div class="big" id="total">0</div>
+    <p><b>mensagens guardadas</b> e ainda em segredo.</p>
+    <p class="muted">Quando todo mundo tiver gravado, libere para ouvir juntos.</p>
+    <div class="row"><button class="btn gold" id="reveal">Liberar as mensagens</button></div>
+  </div>
+  <div class="card hide" id="open">
+    <h2>Ouvir as mensagens</h2>
+    <p class="muted">Toque no nome para ver quem falou sobre a pessoa.</p>
+    <div id="list"></div>
+    <div class="row"><button class="btn alt" id="unreveal">Esconder de novo</button></div>
+  </div>
+</section>
+
+<section id="v-familia" class="hide">
+  <div class="card">
+    <h2>Quem vai estar no piquenique</h2>
+    <label class="f" for="names">Adicionar nomes (um por linha)</label>
+    <textarea id="names" rows="4" placeholder="Vó Rosi&#10;Tio Tony&#10;Yasmin"></textarea>
+    <div class="row"><button class="btn" id="add">Adicionar</button></div>
+    <p class="muted" id="pc"></p>
+    <ul class="ppl" id="ppl"></ul>
+  </div>
+  <div class="card">
+    <h2>Guardar uma cópia</h2>
+    <p class="muted">As mensagens ficam salvas neste aparelho, neste navegador. Para garantir, baixe uma cópia de todas depois do piquenique. Não limpe os dados do navegador antes disso.</p>
+    <div class="row"><button class="btn alt" id="dlAll">Baixar todas as mensagens</button></div>
+  </div>
+  <div class="card">
+    <h2>Recomeçar</h2>
+    <p class="muted">Libera todos os nomes para um novo sorteio. As mensagens já gravadas continuam guardadas.</p>
+    <div class="row"><button class="btn alt" id="reset">Zerar o sorteio</button></div>
+  </div>
+</section>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PROMPTS=["Uma lembrança com essa pessoa que te faz rir até hoje","O que você mais admira nela","Um momento em que ela fez diferença na sua vida","Algo que pouca gente sabe sobre ela","Um desejo seu para ela em 2027","Se ela fosse um prato da ceia, qual seria — e por quê?","Uma palavra que define essa pessoa, e a história por trás","Algo que você nunca agradeceu e quer agradecer agora","Uma qualidade dela que você queria ter","Complete: “Natal sem você não seria o mesmo porque…”"];
+const MAX=180;
+const fmt=s=>{s=Math.round(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const warn=t=>{const w=$('#warn');w.textContent=t;w.classList.toggle('hide',!t)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+// ---- armazenamento no aparelho (IndexedDB)
+let idb=null,people=[],recs=[],revealed=false;
+const open=()=>new Promise((ok,no)=>{const r=indexedDB.open('recados-natal',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('people',{keyPath:'id'});d.createObjectStore('recs',{keyPath:'id'});d.createObjectStore('kv')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const tx=(st,mode,fn)=>new Promise((ok,no)=>{const t=idb.transaction(st,mode);const s=t.objectStore(st);const r=fn(s);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)});
+const all=st=>new Promise((ok,no)=>{const r=idb.transaction(st).objectStore(st).getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const put=(st,v,k)=>tx(st,'readwrite',s=>k===undefined?s.put(v):s.put(v,k));
+const del=(st,k)=>tx(st,'readwrite',s=>s.delete(k));
+async function load(){people=await all('people');recs=(await all('recs')).map(r=>({...r,blob:undefined,hasBlob:true}));
+  revealed=await new Promise(ok=>{const r=idb.transaction('kv').objectStore('kv').get('revealed');r.onsuccess=()=>ok(!!r.result);r.onerror=()=>ok(false)});render()}
+const getBlob=id=>new Promise((ok,no)=>{const r=idb.transaction('recs').objectStore('recs').get(id);r.onsuccess=()=>ok(r.result&&r.result.blob);r.onerror=()=>no(r.error)});
+(async()=>{try{idb=await open();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});await load()}catch(e){warn('Este navegador não deixa salvar. Abra pelo Chrome, fora da aba anônima.')}})();
+if(!navigator.mediaDevices||!window.MediaRecorder)warn('Este navegador não grava áudio. Abra o link no Chrome.');
+
+// ---- abas
+const show=v=>{for(const b of document.querySelectorAll('.tab'))b.setAttribute('aria-selected',b.dataset.v===v);for(const s of ['sortear','ouvir','familia'])$('#v-'+s).classList.toggle('hide',s!==v)};
+for(const b of document.querySelectorAll('.tab'))b.onclick=()=>show(b.dataset.v);
+
+let cur={by:'',about:'',kind:'',blob:null,dur:0};
+const P=id=>people.find(p=>p.id===id);
+
+function render(){
+  people.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+  const w=$('#who'),wv=w.value;w.innerHTML='<option value="">Selecione…</option>'+people.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}${p.done?' ✓':''}</option>`).join('');w.value=wv;
+  const e=$('#extra'),ev=e.value;e.innerHTML='<option value="">Selecione…</option>'+people.filter(p=>p.id!==cur.by).map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');e.value=ev;
+  $('#doDraw').disabled=!w.value;$('#doExtra').disabled=!e.value;
+  $('#left').textContent=people.length?`${people.filter(p=>!p.drawn).length} de ${people.length} nomes ainda no saquinho · ${people.filter(p=>p.done).length} já gravaram`:'Primeiro cadastre a família na aba Família.';
+  $('#pc').textContent=people.length?`${people.length} pessoas`:'Ninguém cadastrado ainda.';
+  $('#ppl').innerHTML=people.map(p=>`<li><span class="n">${esc(p.name)}</span>${p.drawn?'<span class="chip d">sorteado</span>':''}${p.done?'<span class="chip g">gravou</span>':''}<button class="x" data-del="${esc(p.id)}" aria-label="Remover ${esc(p.name)}">×</button></li>`).join('');
+  $('#total').textContent=recs.length;
+  $('#locked').classList.toggle('hide',revealed);$('#open').classList.toggle('hide',!revealed);
+  if(revealed)renderList();
+}
+function renderList(){
+  const opened=new Set([...document.querySelectorAll('#list details[open]')].map(d=>d.dataset.k));
+  const by={};for(const r of recs)(by[r.about]??=[]).push(r);
+  const names=Object.keys(by).sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  $('#list').innerHTML=names.length?names.map(n=>`<details class="pp" data-k="${esc(n)}" ${opened.has(n)?'open':''}><summary><h3>${esc(n)}</h3><span class="cnt">${by[n].length} ${by[n].length>1?'mensagens':'mensagem'}</span></summary>${by[n].sort((a,b)=>a.at-b.at).map(r=>`<div class="rc" id="r-${esc(r.id)}"><div class="by">De ${esc(r.by)}</div><div class="meta">${r.kind==='escolha'?'Escolheu falar':'Sorteado'} · ${fmt(r.dur)}</div><div class="slot"></div><div class="acts"><button class="btn" data-play="${esc(r.id)}">▶ Ouvir</button><button class="del" data-rm="${esc(r.id)}">Apagar</button></div></div>`).join('')}</details>`).join(''):'<p class="muted">Nenhuma mensagem ainda.</p>';
+}
+
+// ---- família
+$('#add').onclick=async()=>{const have=new Set(people.map(p=>p.name.toLowerCase()));
+  const list=[...new Set($('#names').value.split('\n').map(s=>s.trim()).filter(s=>s&&!have.has(s.toLowerCase())))];
+  for(const n of list){const p={id:uid(),name:n.slice(0,60),drawn:false,done:false};await put('people',p);people.push(p)}
+  $('#names').value='';render()};
+let armed=null;
+$('#ppl').onclick=async e=>{const id=e.target.dataset.del;if(!id)return;
+  if(armed!==id){armed=id;e.target.textContent='?';setTimeout(()=>{if(armed===id){armed=null;render()}},3000);return}
+  armed=null;await del('people',id);people=people.filter(p=>p.id!==id);render()};
+let rArm=false;
+$('#reset').onclick=async()=>{if(!rArm){rArm=true;$('#reset').textContent='Toque de novo para confirmar';setTimeout(()=>{rArm=false;$('#reset').textContent='Zerar o sorteio'},4000);return}
+  rArm=false;$('#reset').textContent='Zerar o sorteio';for(const p of people){p.drawn=false;p.done=false;await put('people',p)}render()};
+$('#dlAll').onclick=async()=>{for(const r of recs){const b=await getBlob(r.id);if(!b)continue;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`Para ${r.about} - de ${r.by}.${/mp4|aac/.test(b.type)?'m4a':/ogg/.test(b.type)?'ogg':'webm'}`;document.body.appendChild(a);a.click();a.remove();await new Promise(z=>setTimeout(z,700))}};
+
+// ---- sorteio
+$('#who').onchange=()=>{cur.by=$('#who').value;render()};
+$('#extra').onchange=render;
+const setPrompt=()=>{$('#promptTxt').textContent=PROMPTS[Math.floor(Math.random()*PROMPTS.length)]};
+$('#newPrompt').onclick=setPrompt;
+function resetRec(){stopRec(true);cur.blob=null;$('#prev').classList.add('hide');$('#recbox').classList.remove('hide');$('#clock').textContent='0:00';$('#progI').style.width='0';$('#mic').textContent='Gravar';$('#recHint').textContent='Toque para começar. Fale de 2 a 3 minutos — para sozinho em 3:00.'}
+function openStep2(about,kind,name){
+  cur.about=about;cur.kind=kind;resetRec();
+  $('#s1').classList.add('hide');$('#s3').classList.add('hide');$('#s2').classList.remove('hide');
+  $('#s2t').textContent=kind==='escolha'?'Você escolheu falar sobre…':'Você tirou…';
+  $('#tagName').textContent=name;setPrompt();$('#s2').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('#doDraw').onclick=()=>{
+  cur.by=$('#who').value;const pool=people.filter(p=>!p.drawn&&p.id!==cur.by);
+  if(!pool.length){$('#left').textContent='Não sobrou ninguém para sortear (além de você). Use “Zerar o sorteio” na aba Família se quiser recomeçar.';return}
+  const pick=pool[Math.floor(Math.random()*pool.length)];
+  openStep2(pick.id,'sorteio','…');
+  const nm=$('#tagName');let n=0;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||pool.length<2){nm.textContent=pick.name;return}
+  const iv=setInterval(()=>{nm.textContent=pool[n++%pool.length].name;if(n>16){clearInterval(iv);nm.textContent=pick.name}},90);
+};
+$('#doExtra').onclick=()=>{const id=$('#extra').value;if(id)openStep2(id,'escolha',P(id)?.name||'')};
+
+// ---- gravação direta
+let mr=null,stream=null,chunks=[],t0=0,tick=null;
+function stopRec(discard){if(tick){clearInterval(tick);tick=null}
+  if(mr&&mr.state!=='inactive'){mr._discard=!!discard;mr.stop()}
+  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('#mic').classList.remove('on')}
+$('#mic').onclick=async()=>{
+  if(mr&&mr.state==='recording'){stopRec(false);return}
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}
+  catch(e){$('#recHint').innerHTML='<span class="bad">O microfone foi bloqueado. Toque no cadeado ao lado do endereço, permita o microfone e tente de novo.</span>';return}
+  const type=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+  mr=new MediaRecorder(stream,type?{mimeType:type,audioBitsPerSecond:64000}:{});chunks=[];
+  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  mr.onstop=()=>{const me=mr;if(me._discard)return;cur.dur=(Date.now()-t0)/1000;cur.blob=new Blob(chunks,{type:me.mimeType||'audio/webm'});
+    $('#pv').src=URL.createObjectURL(cur.blob);$('#recbox').classList.add('hide');$('#prev').classList.remove('hide');
+    const d=cur.dur;$('#pvInfo').innerHTML=`Duração: <b>${fmt(d)}</b> ${d<90?'<span class="bad">— um pouquinho curto, mas pode guardar</span>':'<span class="ok">— perfeito</span>'}`};
+  mr.start(1000);t0=Date.now();$('#mic').classList.add('on');$('#mic').textContent='Parar';$('#recHint').textContent='Gravando… toque em Parar quando terminar.';
+  tick=setInterval(()=>{const s=(Date.now()-t0)/1000;$('#clock').textContent=fmt(s);$('#progI').style.width=Math.min(100,s/MAX*100)+'%';
+    if(s>=120&&s<121)$('#recHint').textContent='Já passou de 2 minutos — pode ir encerrando.';if(s>=MAX)stopRec(false)},250);
+};
+$('#redo').onclick=resetRec;
+async function after(){
+  if(cur.kind==='sorteio'){const a=P(cur.about),b=P(cur.by);if(a){a.drawn=true;await put('people',a)}if(b){b.done=true;await put('people',b)}}
+  $('#s2').classList.add('hide');$('#s3').classList.remove('hide');$('#extra').value='';render();
+}
+$('#save').onclick=async()=>{if(!cur.blob)return;$('#save').disabled=true;
+  try{const r={id:uid(),about:P(cur.about)?.name||'?',by:P(cur.by)?.name||'?',kind:cur.kind,dur:cur.dur,at:Date.now(),blob:cur.blob};
+    await put('recs',r);recs.push({...r,blob:undefined});await after()}
+  catch(e){$('#pvInfo').innerHTML='<span class="bad">Não consegui guardar. Verifique se o aparelho tem espaço.</span>'}
+  $('#save').disabled=false};
+const reset1=()=>{resetRec();cur={by:'',about:'',kind:'',blob:null,dur:0};$('#who').value='';$('#s2').classList.add('hide');$('#s3').classList.add('hide');$('#s1').classList.remove('hide');render();scrollTo({top:0,behavior:'smooth'})};
+$('#cancel').onclick=()=>{if(cur.kind==='escolha'){resetRec();$('#s2').classList.add('hide');$('#s3').classList.remove('hide')}else reset1()};
+$('#finish').onclick=reset1;
+
+// ---- ouvir
+$('#reveal').onclick=async()=>{revealed=true;await put('kv',true,'revealed');render()};
+$('#unreveal').onclick=async()=>{revealed=false;await put('kv',false,'revealed');render()};
+const cache={};
+$('#list').onclick=async e=>{
+  const pid=e.target.dataset.play,rid=e.target.dataset.rm;
+  if(pid){const box=document.querySelector('#r-'+CSS.escape(pid)+' .slot');
+    if(!cache[pid]){const b=await getBlob(pid);if(!b)return;cache[pid]=URL.createObjectURL(b)}
+    box.innerHTML=`<audio controls src="${cache[pid]}"></audio>`;try{await box.firstChild.play()}catch(_){}}
+  if(rid){if(e.target.dataset.arm!=='1'){e.target.dataset.arm='1';e.target.textContent='Confirmar apagar?';return}
+    await del('recs',rid);recs=recs.filter(r=>r.id!==rid);render()}
+};
+render();
+}
+</script>
+</body>
+</html>
